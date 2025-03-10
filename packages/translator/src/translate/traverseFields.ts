@@ -29,6 +29,10 @@ export const traverseFields = ({
   siblingDataTranslated = siblingDataTranslated ?? translatedData;
 
   for (const field of fields) {
+    if ('virtual' in field && field.virtual) {
+      continue;
+    }
+    
     switch (field.type) {
       case 'tabs':
         for (const tab of field.tabs) {
