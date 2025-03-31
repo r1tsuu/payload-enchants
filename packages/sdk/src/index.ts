@@ -99,7 +99,7 @@ export class PayloadApiClient<C extends Config> {
     return response.json();
   }
 
-  async find<T extends keyof C['collections'], K extends (keyof C['collections'][T])[]>({
+  async find<T extends keyof C['collections'], K extends Partial<Record<keyof C['collections'][T], boolean>>>({
     collection,
     ...toQs
   }: {
@@ -113,9 +113,7 @@ export class PayloadApiClient<C extends Config> {
     select?: K;
     sort?: `-${Exclude<keyof C['collections'][T], symbol>}` | keyof C['collections'][T];
     where?: Where;
-  }): Promise<
-    PaginatedDocs<K extends undefined ? C['collections'][T] : Pick<C['collections'][T], K[0]>>
-  > {
+  }): Promise<PaginatedDocs<K extends undefined ? C['collections'][T] : Pick<C['collections'][T], Extract<keyof K, keyof C['collections'][T]>>>> {
     const qs = buildQueryString(toQs);
 
     const response = await this.fetcher(`${this.apiURL}/${collection.toString()}${qs}`);
@@ -123,7 +121,7 @@ export class PayloadApiClient<C extends Config> {
     return response.json();
   }
 
-  async findById<T extends keyof C['collections'], K extends (keyof C['collections'][T])[]>({
+  async findById<T extends keyof C['collections'], K extends Partial<Record<keyof C['collections'][T], boolean>>>({
     collection,
     id,
     ...toQs
@@ -135,7 +133,7 @@ export class PayloadApiClient<C extends Config> {
     id: C['collections'][T]['id'];
     locale?: 'all' | C['locale'];
     select?: K;
-  }): Promise<K extends undefined ? C['collections'][T] : Pick<C['collections'][T], K[0]>> {
+  }): Promise<K extends undefined ? C['collections'][T] : Pick<C['collections'][T], Extract<keyof K, keyof C['collections'][T]>>> {
     const qs = buildQueryString(toQs);
 
     const response = await this.fetcher(`${this.apiURL}/${collection.toString()}/${id}${qs}`);
@@ -143,7 +141,7 @@ export class PayloadApiClient<C extends Config> {
     return response.json();
   }
 
-  async findGlobal<T extends keyof C['globals'], K extends (keyof C['globals'][T])[]>({
+  async findGlobal<T extends keyof C['globals'], K extends Partial<Record<keyof C['globals'][T], boolean>>>({
     slug,
     ...toQs
   }: {
@@ -152,7 +150,7 @@ export class PayloadApiClient<C extends Config> {
     locale?: 'all' | C['locale'];
     select?: K;
     slug: T;
-  }): Promise<K extends undefined ? C['globals'][T] : Pick<C['globals'][T], K[0]>> {
+  }): Promise<K extends undefined ? C['globals'][T] : Pick<C['globals'][T], Extract<keyof K, keyof C['globals'][T]>>> {
     const qs = buildQueryString(toQs);
 
     const response = await this.fetcher(`${this.apiURL}/globals/${slug.toString()}${qs}`);
