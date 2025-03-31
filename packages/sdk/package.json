@@ -28,8 +28,8 @@
     "prepublishOnly": "pnpm clean && pnpm build"
   },
   "devDependencies": {
-    "payload": "3.0.0-beta.58",
-    "typescript": "^5.5.2"
+    "payload": "3.1.0",
+    "typescript": "^5.8.2"
   },
   "publishConfig": {
     "exports": {
@@ -44,8 +44,8 @@
     "types": "./dist/index.d.ts"
   },
   "dependencies": {
-    "@types/qs": "^6.9.15",
-    "qs": "^6.12.2",
-    "ts-essentials": "^10.0.1"
+    "@types/qs": "^6.9.18",
+    "qs": "^6.14.0",
+    "ts-essentials": "^10.0.4"
   }
 }
